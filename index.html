@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communicable Diseases Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden-content { display: none; }
+        .revealed { display: table-cell !important; animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .card { transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .btn-reveal { cursor: pointer; background: #f3f4f6; border: 1px dashed #9ca3af; }
+        .btn-reveal:hover { background: #e5e7eb; }
+        .correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .incorrect { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .feedback-box { display: none; margin-top: 0.5rem; padding: 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="bg-indigo-700 text-white py-12 px-6 shadow-lg text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Communicable Diseases</h1>
+        <p class="text-xl text-indigo-100 max-w-2xl mx-auto">Learn how pathogens spread and how we can prevent the spread of disease.</p>
+        <div class="mt-8 flex justify-center gap-4 flex-wrap">
+            <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm font-semibold border border-indigo-400">Pathogens</span>
+            <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm font-semibold border border-indigo-400">Virus</span>
+            <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm font-semibold border border-indigo-400">Bacteria</span>
+            <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm font-semibold border border-indigo-400">Fungi</span>
+            <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm font-semibold border border-indigo-400">Protist</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Learning Objectives -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-indigo-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Learning Objectives
+            </h2>
+            <ul class="list-disc ml-6 space-y-2 text-slate-700">
+                <li>To explain how diseases are caused by viruses, bacteria, protists, and fungi.</li>
+                <li>To explain how the spread of diseases can be reduced and prevented.</li>
+            </ul>
+        </section>
+
+        <!-- Pathogens Overview -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center">What are Pathogens?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card bg-white p-6 rounded-xl shadow-sm border-b-4 border-blue-500 text-center">
+                    <div class="h-24 flex items-center justify-center mb-4 text-blue-500">
+                        <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Virus</h3>
+                    <p class="text-sm text-slate-600">Reproduce inside cells, causing cell damage.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-xl shadow-sm border-b-4 border-red-500 text-center">
+                    <div class="h-24 flex items-center justify-center mb-4 text-red-500">
+                        <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M10 8h4M10 12h4M10 16h4M15 16s1 2-2 4"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Bacteria</h3>
+                    <p class="text-sm text-slate-600">Produce toxins that damage tissues.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-xl shadow-sm border-b-4 border-green-500 text-center">
+                    <div class="h-24 flex items-center justify-center mb-4 text-green-500">
+                        <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Protist</h3>
+                    <p class="text-sm text-slate-600">Eukaryotic organisms, often spread by vectors.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-xl shadow-sm border-b-4 border-orange-500 text-center">
+                    <div class="h-24 flex items-center justify-center mb-4 text-orange-500">
+                        <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M18 10c0-4-3-7-7-7S4 6 4 10c0 4 2 6 3 9 1 3 3 3 5 3s4 0 5-3c1-3 1-5 1-9z"/><path d="M7 10h10M12 3v19"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Fungi</h3>
+                    <p class="text-sm text-slate-600">Spread by spores via wind or water.</p>
+                </div>
+            </div>
+            <div class="mt-12 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl">
+                <p class="text-lg italic text-indigo-900 font-medium leading-relaxed">
+                    "Pathogens are disease-causing microorganisms. They infect all organisms and can spread by air, water, vector, or direct contact."
+                </p>
+            </div>
+        </section>
+
+        <!-- Bacterial Diseases -->
+        <section id="bacterial">
+            <h2 class="text-3xl font-bold mb-6 text-slate-800 border-b pb-2">Bacterial Diseases</h2>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left bg-white border-collapse">
+                    <thead class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                        <tr>
+                            <th class="p-4 font-bold">Disease</th>
+                            <th class="p-4 font-bold">Transmission</th>
+                            <th class="p-4 font-bold">Symptoms</th>
+                            <th class="p-4 font-bold">Prevention/Treatment</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-4 font-semibold text-indigo-700">Gonorrhoea</td>
+                            <td class="p-4">Sexual Intercourse</td>
+                            <td class="p-4">Yellow/Green discharge, Pain urinating</td>
+                            <td class="p-4">Antibiotics, Condoms</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-indigo-700">Salmonella</td>
+                            <td class="p-4 btn-reveal" onclick="reveal(this)">Click to Reveal</td>
+                            <td class="hidden-content p-4">Fever, abdominal cramps, vomiting, diarrhoea</td>
+                            <td class="hidden-content p-4">Cooking food properly, Vaccination (Poultry)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-indigo-700">Cholera</td>
+                            <td class="p-4">Contaminated Water</td>
+                            <td class="p-4 btn-reveal" onclick="reveal(this)">Click to Reveal</td>
+                            <td class="hidden-content p-4">Clean drinking water, Sanitation</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-indigo-700">Tuberculosis</td>
+                            <td class="p-4">Air (Droplets)</td>
+                            <td class="p-4">Lung damage</td>
+                            <td class="p-4 btn-reveal" onclick="reveal(this)">Click to Reveal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Viral Diseases -->
+        <section id="viral">
+            <h2 class="text-3xl font-bold mb-6 text-slate-800 border-b pb-2">Viral Diseases</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">Measles</h3>
+                        <p class="text-slate-600 mb-4"><span class="font-bold">Symptoms:</span> Fever and red skin rash. Can be fatal.</p>
+                        <div class="bg-slate-50 p-3 rounded text-sm">
+                            <span class="font-bold">Transmission:</span> Droplets from sneezes/coughs.
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">HIV / AIDS</h3>
+                        <p class="text-slate-600 mb-4">Flu-like illness. Attacks immune system until it can't handle other infections.</p>
+                        <div class="bg-slate-50 p-3 rounded text-sm">
+                            <span class="font-bold">Control:</span> Antiretroviral drugs, abstinence.
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">Tobacco Mosaic Virus (TMV)</h3>
+                        <p class="text-slate-600 mb-4">Plant virus. Discolors leaves into a mosaic pattern.</p>
+                        <div class="bg-slate-50 p-3 rounded text-sm">
+                            <span class="font-bold">Impact:</span> Stunts growth due to lack of photosynthesis.
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">Ebola</h3>
+                        <p class="text-slate-600 mb-4">Haemorrhagic fever causing internal and external bleeding.</p>
+                        <div class="bg-slate-50 p-3 rounded text-sm">
+                            <span class="font-bold">Prevention:</span> Vaccination, rehydration.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Questions -->
+        <section id="progress-check" class="bg-slate-100 p-8 rounded-2xl border border-slate-300">
+            <h2 class="text-3xl font-bold mb-8 text-slate-800 flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Progress Check
+            </h2>
+            <div class="space-y-8">
+                <!-- Q1 -->
+                <div>
+                    <label class="block font-bold mb-2">1. What is a pathogen?</label>
+                    <textarea id="q1" class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" rows="2" placeholder="Enter your answer..."></textarea>
+                    <button onclick="checkTextAnswer('q1')" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm">Check Answer</button>
+                    <div id="q1-feedback" class="feedback-box"></div>
+                </div>
+                <!-- Q2 -->
+                <div>
+                    <label class="block font-bold mb-2">2. State the different types of pathogens.</label>
+                    <input type="text" id="q2" class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Enter your answer...">
+                    <button onclick="checkTextAnswer('q2')" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm">Check Answer</button>
+                    <div id="q2-feedback" class="feedback-box"></div>
+                </div>
+                <!-- Q3 -->
+                <div>
+                    <label class="block font-bold mb-2">3. Distinguish between how a bacterium and a virus cause disease.</label>
+                    <textarea id="q3" class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" rows="3" placeholder="Enter your answer..."></textarea>
+                    <button onclick="checkTextAnswer('q3')" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm">Check Answer</button>
+                    <div id="q3-feedback" class="feedback-box"></div>
+                </div>
+                <!-- Q4 -->
+                <div>
+                    <label class="block font-bold mb-2">4. Describe how to prevent malaria.</label>
+                    <textarea id="q4" class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" rows="3" placeholder="Enter your answer..."></textarea>
+                    <button onclick="checkTextAnswer('q4')" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm">Check Answer</button>
+                    <div id="q4-feedback" class="feedback-box"></div>
+                </div>
+                <!-- Q5 -->
+                <div>
+                    <label class="block font-bold mb-2 text-sm md:text-base">5. Compare the mode of transmission, symptoms, prevention and treatments of gonorrhoea and HIV/AIDS.</label>
+                    <textarea id="q5" class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" rows="4" placeholder="Enter comparison..."></textarea>
+                    <button onclick="checkTextAnswer('q5')" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm">Check Answer</button>
+                    <div id="q5-feedback" class="feedback-box"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-200 py-8 text-center text-slate-600 mt-12 border-t border-slate-300">
+        <p>&copy; 2023 Communicable Diseases Interactive</p>
+    </footer>
+
+    <script>
+        const bacterialData = {
+            'Salmonella': ['Ingestion in undercooked food', 'Fever, abdominal cramps, vomiting, diarrhoea', 'Cooking food properly, poultry vaccination'],
+            'Cholera': ['Contaminated drinking water', 'Diarrhoea and can kill if left untreated', 'Clean drinking water, sanitation'],
+            'Tuberculosis': ['Tiny droplets (coughing/sneezing)', 'Lung damage', 'Vaccination']
+        };
+
+        const checkData = {
+            q1: { keywords: ['microorganism', 'disease'], feedback: "A pathogen is a microorganism that causes disease." },
+            q2: { keywords: ['virus', 'bacteria', 'fungi', 'protist'], feedback: "Correct! The types are Virus, Bacteria, Fungi, and Protists." },
+            q3: { keywords: ['toxin', 'inside', 'cell', 'damage'], feedback: "Bacteria produce toxins that damage tissue. Viruses live and reproduce inside cells, causing cell damage." },
+            q4: { keywords: ['net', 'repellent', 'stagnant', 'water'], feedback: "Use mosquito nets and repellents; remove stagnant water to stop breeding." },
+            q5: { keywords: ['sexual', 'genital', 'immune', 'antibiotic', 'antiretroviral'], feedback: "Gonorrhoea is bacterial (genital discharge), treated with antibiotics. HIV is viral (immune system attack), controlled with antiretrovirals. Both spread via sexual contact." }
+        };
+
+        function reveal(element) {
+            const row = element.parentElement;
+            const diseaseName = row.cells[0].innerText;
+            const data = bacterialData[diseaseName];
+            if (data) {
+                const cells = row.cells;
+                if(diseaseName === 'Salmonella') {
+                    cells[1].innerText = data[0]; cells[2].classList.remove('hidden-content'); cells[3].classList.remove('hidden-content');
+                    cells[1].classList.remove('btn-reveal'); cells[2].classList.add('revealed'); cells[3].classList.add('revealed');
+                } else if (diseaseName === 'Cholera') {
+                    cells[2].innerText = data[1]; cells[3].classList.remove('hidden-content');
+                    cells[2].classList.remove('btn-reveal'); cells[3].classList.add('revealed');
+                } else if (diseaseName === 'Tuberculosis') {
+                    cells[3].innerText = data[2]; cells[3].classList.remove('hidden-content');
+                    cells[3].classList.remove('btn-reveal'); cells[3].classList.add('revealed');
+                }
+            }
+        }
+
+        function checkTextAnswer(id) {
+            const input = document.getElementById(id).value.toLowerCase();
+            const feedback = document.getElementById(id + '-feedback');
+            const data = checkData[id];
+            
+            const matches = data.keywords.filter(k => input.includes(k));
+            feedback.style.display = 'block';
+            
+            if (matches.length >= (data.keywords.length / 2)) {
+                feedback.className = 'feedback-box correct';
+                feedback.innerHTML = "<strong>Well done!</strong> " + data.feedback;
+            } else {
+                feedback.className = 'feedback-box incorrect';
+                feedback.innerHTML = "<strong>Try to include more detail.</strong> Hint: " + data.feedback;
+            }
+        }
+    </script>
+</body>
+</html>
